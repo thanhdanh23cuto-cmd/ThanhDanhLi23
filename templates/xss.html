@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Store Homepage{% endblock %}
+
+{% block content %}
+
+<div id="content">
+
+<br><br>
+
+<h1>Welcome To BasicStore Online</h1>
+<h2>Send me your feedback</h2><br>
+
+
+<form action="?" method="POST" onsubmit="send();return false;">
+    <input type="text" id="dataS">
+    <input class="button" type="submit" value="send" />
+</form>
+
+<p id="stat"></p>
+
+{% endblock %}
