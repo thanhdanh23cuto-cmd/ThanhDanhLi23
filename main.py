@@ -22,6 +22,18 @@ def restock():
     return render_template('restock.html')
 
 #typical functions
+@app.route('/api/v1.0/storeLoginAPI/', methods=['POST'])
+def loginAPI():
+    if request.method == 'POST':
+        uname, pword = (request.json['username'], request.json['password'])
+        g.db = connect_db()
+        cur = g.db.execute("SELECT * FROM employees WHERE username = '%s' AND password = '%s'" %(uname, hash_pass(pword)))
+        if cur.fetchone():
+            result = {'status': 'success'}
+        else:
+            result = {'status': 'fail'}
+        g.db.close()
+        return jsonify(result)
 
 #error handler redirection
 @app.errorhandler(404)
